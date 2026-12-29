@@ -214,7 +214,7 @@
    <Slider Caption="Rojo A" ID="91" WidgetStyle="Knob" InvertedAppearance="false">
     <WindowState Visible="True" X="425" Y="575" Width="120" Height="145"/>
     <Appearance>
-     <ForegroundColor>4284653802</ForegroundColor>
+     <ForegroundColor>4294901760</ForegroundColor>
      <BackgroundColor>4278190080</BackgroundColor>
      <Font>Ubuntu,24,-1,5,400,0,0,0,0,0,0,0,0,0,0,1</Font>
     </Appearance>
