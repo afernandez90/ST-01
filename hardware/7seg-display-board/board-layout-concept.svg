@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="760" viewBox="0 0 1100 760">
+  <rect width="1100" height="760" fill="#f7f8fa"/>
+  <text x="550" y="42" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" font-weight="bold" fill="#17212b">Provisional PCB placement — 170 × 110 mm envelope</text>
+  <text x="550" y="72" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#52606d">Functional placement sketch only; footprints and routing are not final</text>
+  <rect x="120" y="110" width="850" height="550" rx="12" fill="#1f6b4c" stroke="#134832" stroke-width="5"/>
+  <text x="545" y="100" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#17212b">170 mm</text>
+  <text x="1010" y="395" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#17212b" transform="rotate(-90 1010 395)">110 mm</text>
+  <g font-family="Arial,sans-serif" text-anchor="middle">
+    <rect x="155" y="130" width="230" height="68" rx="5" fill="#c6e8d4" stroke="#163d2b" stroke-width="2"/><text x="270" y="158" font-size="18" font-weight="bold" fill="#17212b">J3 · thousands</text><text x="270" y="183" font-size="14" fill="#17212b">10-way display cable</text>
+    <rect x="415" y="130" width="230" height="68" rx="5" fill="#c6e8d4" stroke="#163d2b" stroke-width="2"/><text x="530" y="158" font-size="18" font-weight="bold" fill="#17212b">J4 · hundreds</text><text x="530" y="183" font-size="14" fill="#17212b">10-way display cable</text>
+    <rect x="155" y="570" width="230" height="68" rx="5" fill="#c6e8d4" stroke="#163d2b" stroke-width="2"/><text x="270" y="598" font-size="18" font-weight="bold" fill="#17212b">J5 · tens</text><text x="270" y="623" font-size="14" fill="#17212b">10-way display cable</text>
+    <rect x="415" y="570" width="230" height="68" rx="5" fill="#c6e8d4" stroke="#163d2b" stroke-width="2"/><text x="530" y="598" font-size="18" font-weight="bold" fill="#17212b">J6 · units</text><text x="530" y="623" font-size="14" fill="#17212b">10-way display cable</text>
+  </g>
+  <g font-family="Arial,sans-serif" text-anchor="middle">
+    <rect x="170" y="260" width="150" height="70" rx="6" fill="#e2eaff" stroke="#173c7a" stroke-width="2"/><text x="245" y="289" font-size="17" font-weight="bold" fill="#17212b">U1–U4</text><text x="245" y="313" font-size="14" fill="#17212b">SN74HC595 chain</text>
+    <rect x="345" y="260" width="150" height="70" rx="6" fill="#ffe4ca" stroke="#874111" stroke-width="2"/><text x="420" y="289" font-size="17" font-weight="bold" fill="#17212b">U5–U8</text><text x="420" y="313" font-size="14" fill="#17212b">UDN2981 drivers</text>
+    <rect x="520" y="260" width="190" height="70" rx="6" fill="#fff0c8" stroke="#9b6a00" stroke-width="2"/><text x="615" y="289" font-size="17" font-weight="bold" fill="#17212b">R1–R32</text><text x="615" y="313" font-size="14" fill="#17212b">1W segment resistors*</text>
+    <rect x="735" y="245" width="190" height="100" rx="6" fill="#f0f3f6" stroke="#52606d" stroke-width="2"/><text x="830" y="276" font-size="17" font-weight="bold" fill="#17212b">R33–R65</text><text x="830" y="301" font-size="14" fill="#17212b">input bias resistors</text><text x="830" y="325" font-size="14" fill="#17212b">+ local bypass caps</text>
+    <rect x="170" y="395" width="150" height="65" rx="6" fill="#e2eaff" stroke="#173c7a" stroke-width="2"/><text x="245" y="424" font-size="17" font-weight="bold" fill="#17212b">J1</text><text x="245" y="447" font-size="14" fill="#17212b">Mega · 6-way</text>
+    <rect x="345" y="395" width="150" height="65" rx="6" fill="#ffe4ca" stroke="#874111" stroke-width="2"/><text x="420" y="424" font-size="17" font-weight="bold" fill="#17212b">J2</text><text x="420" y="447" font-size="14" fill="#17212b">+18V · GND</text>
+    <rect x="520" y="395" width="405" height="65" rx="6" fill="#f0f3f6" stroke="#52606d" stroke-width="2"/><text x="722" y="424" font-size="17" font-weight="bold" fill="#17212b">Power distribution and ground plane</text><text x="722" y="447" font-size="14" fill="#17212b">separate +5V and +18V copper nets</text>
+  </g>
+  <text x="545" y="697" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#52606d">*560 Ω A–G and 1.5 kΩ DP are starting values; replace after current measurement.</text>
+</svg>

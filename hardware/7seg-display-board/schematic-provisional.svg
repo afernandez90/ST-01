@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1060" viewBox="0 0 1700 1060">
+  <rect width="1700" height="1060" fill="#fff"/>
+  <style>text{font-family:Arial,sans-serif;fill:#17212b}.title{font-size:30px;font-weight:bold}.sub{font-size:17px;fill:#52606d}.box{fill:#f4f7fb;stroke:#25496a;stroke-width:2}.power{fill:#fff4d6;stroke:#b77c00;stroke-width:2}.header{fill:#e3f2e7;stroke:#34734c;stroke-width:2}.chip{fill:#e5edff;stroke:#24508a;stroke-width:2}.driver{fill:#ffecd9;stroke:#a85112;stroke-width:2}.small{font-size:15px}.medium{font-size:18px}.net{stroke:#3b536b;stroke-width:3;fill:none}.rail{stroke:#b77c00;stroke-width:4;fill:none}.light{stroke:#647d93;stroke-width:2;fill:none;stroke-dasharray:6 5}</style>
+  <text x="850" y="46" text-anchor="middle" class="title">ST-01 · Four-digit display driver — provisional schematic overview</text>
+  <text x="850" y="75" text-anchor="middle" class="sub">Prototype assumptions: common-cathode 50101AS reference pinout, 18 V segment rail, replaceable current-limit resistors</text>
+  <rect x="55" y="120" width="345" height="155" rx="8" class="header"/>
+  <text x="227" y="150" text-anchor="middle" class="medium" font-weight="bold">J1 · Arduino Mega input (6-way)</text>
+  <text x="80" y="185" class="small">1 +5 V</text><text x="80" y="211" class="small">2 GND</text>
+  <text x="220" y="185" class="small">3 DATA · D51</text><text x="220" y="211" class="small">4 CLOCK · D52</text>
+  <text x="80" y="244" class="small">5 LATCH · D49</text><text x="220" y="244" class="small">6 /OE · D48</text>
+  <rect x="55" y="322" width="345" height="95" rx="8" class="power"/>
+  <text x="227" y="353" text-anchor="middle" class="medium" font-weight="bold">J2 · Segment supply</text>
+  <text x="80" y="389" class="small">1 +18 V from external boost</text><text x="250" y="389" class="small">2 GND</text>
+  <rect x="470" y="120" width="250" height="135" rx="8" class="chip"/>
+  <text x="595" y="155" text-anchor="middle" class="medium" font-weight="bold">U1 · SN74HC595</text>
+  <text x="495" y="190" class="small">SER ← D51</text><text x="495" y="216" class="small">QH′ → U2 SER</text>
+  <rect x="760" y="120" width="250" height="135" rx="8" class="chip"/>
+  <text x="885" y="155" text-anchor="middle" class="medium" font-weight="bold">U2 · SN74HC595</text>
+  <text x="785" y="190" class="small">SER ← U1 QH′</text><text x="785" y="216" class="small">QH′ → U3 SER</text>
+  <rect x="1050" y="120" width="250" height="135" rx="8" class="chip"/>
+  <text x="1175" y="155" text-anchor="middle" class="medium" font-weight="bold">U3 · SN74HC595</text>
+  <text x="1075" y="190" class="small">SER ← U2 QH′</text><text x="1075" y="216" class="small">QH′ → U4 SER</text>
+  <rect x="1340" y="120" width="250" height="135" rx="8" class="chip"/>
+  <text x="1465" y="155" text-anchor="middle" class="medium" font-weight="bold">U4 · SN74HC595</text>
+  <text x="1365" y="190" class="small">SER ← U3 QH′</text><text x="1365" y="216" class="small">QH′ unused</text>
+  <path d="M400 175 H470" class="net"/><path d="M720 175 H760" class="net"/><path d="M1010 175 H1050" class="net"/><path d="M1300 175 H1340" class="net"/>
+  <text x="849" y="292" text-anchor="middle" class="small">All four registers share D52 clock, D49 latch, D48 /OE, +5 V and GND. Each shifts one 8-bit segment pattern.</text>
+  <path d="M595 255 V290 H885 V255 M885 290 H1175 V255 M1175 290 H1465 V255" class="light"/>
+  <path d="M400 210 H445 V285 H1625 V210 H1590" class="net"/>
+  <text x="1030" y="318" text-anchor="middle" class="small">Common serial clock / latch / output-enable buses from J1</text>
+  <text x="850" y="363" text-anchor="middle" class="medium" font-weight="bold">Four repeated output channels (one per display)</text>
+  <g transform="translate(55 395)">
+    <rect x="0" y="0" width="365" height="220" rx="8" class="chip"/>
+    <text x="182" y="30" text-anchor="middle" class="medium" font-weight="bold">Thousands · U1 + U5</text>
+    <text x="20" y="66" class="small">595 Q: 15,1,2,3,4,5,6,7</text>
+    <rect x="20" y="84" width="136" height="100" rx="6" class="driver"/>
+    <text x="88" y="111" text-anchor="middle" class="small" font-weight="bold">U5 UDN2981A</text>
+    <text x="88" y="139" text-anchor="middle" class="small">8 source outputs</text>
+    <text x="88" y="162" text-anchor="middle" class="small">inputs: 10 kΩ pulldown</text>
+    <rect x="175" y="84" width="72" height="100" rx="6" class="power"/>
+    <text x="211" y="111" text-anchor="middle" class="small" font-weight="bold">8 × R</text>
+    <text x="211" y="138" text-anchor="middle" class="small">560 Ω*</text>
+    <text x="211" y="162" text-anchor="middle" class="small">DP 1.5 kΩ*</text>
+    <rect x="266" y="84" width="82" height="100" rx="6" class="header"/>
+    <text x="307" y="111" text-anchor="middle" class="small" font-weight="bold">J3</text>
+    <text x="307" y="138" text-anchor="middle" class="small">10-way</text>
+    <text x="307" y="162" text-anchor="middle" class="small">pins 1–8</text>
+    <path d="M156 134 H175 M247 134 H266" class="net"/>
+    <text x="182" y="208" text-anchor="middle" class="small">Common cathodes → GND · A–G + DP</text>
+  </g>
+  <g transform="translate(455 395)">
+    <rect x="0" y="0" width="365" height="220" rx="8" class="chip"/>
+    <text x="182" y="30" text-anchor="middle" class="medium" font-weight="bold">Hundreds · U2 + U6</text>
+    <text x="20" y="66" class="small">595 Q: 15,1,2,3,4,5,6,7</text>
+    <rect x="20" y="84" width="136" height="100" rx="6" class="driver"/><text x="88" y="111" text-anchor="middle" class="small" font-weight="bold">U6 UDN2981A</text><text x="88" y="139" text-anchor="middle" class="small">8 source outputs</text><text x="88" y="162" text-anchor="middle" class="small">inputs: 10 kΩ pulldown</text>
+    <rect x="175" y="84" width="72" height="100" rx="6" class="power"/><text x="211" y="111" text-anchor="middle" class="small" font-weight="bold">8 × R</text><text x="211" y="138" text-anchor="middle" class="small">560 Ω*</text><text x="211" y="162" text-anchor="middle" class="small">DP 1.5 kΩ*</text>
+    <rect x="266" y="84" width="82" height="100" rx="6" class="header"/><text x="307" y="111" text-anchor="middle" class="small" font-weight="bold">J4</text><text x="307" y="138" text-anchor="middle" class="small">10-way</text><text x="307" y="162" text-anchor="middle" class="small">pins 1–8</text>
+    <path d="M156 134 H175 M247 134 H266" class="net"/><text x="182" y="208" text-anchor="middle" class="small">Common cathodes → GND · A–G + DP</text>
+  </g>
+  <g transform="translate(855 395)">
+    <rect x="0" y="0" width="365" height="220" rx="8" class="chip"/>
+    <text x="182" y="30" text-anchor="middle" class="medium" font-weight="bold">Tens · U3 + U7</text>
+    <text x="20" y="66" class="small">595 Q: 15,1,2,3,4,5,6,7</text>
+    <rect x="20" y="84" width="136" height="100" rx="6" class="driver"/><text x="88" y="111" text-anchor="middle" class="small" font-weight="bold">U7 UDN2981A</text><text x="88" y="139" text-anchor="middle" class="small">8 source outputs</text><text x="88" y="162" text-anchor="middle" class="small">inputs: 10 kΩ pulldown</text>
+    <rect x="175" y="84" width="72" height="100" rx="6" class="power"/><text x="211" y="111" text-anchor="middle" class="small" font-weight="bold">8 × R</text><text x="211" y="138" text-anchor="middle" class="small">560 Ω*</text><text x="211" y="162" text-anchor="middle" class="small">DP 1.5 kΩ*</text>
+    <rect x="266" y="84" width="82" height="100" rx="6" class="header"/><text x="307" y="111" text-anchor="middle" class="small" font-weight="bold">J5</text><text x="307" y="138" text-anchor="middle" class="small">10-way</text><text x="307" y="162" text-anchor="middle" class="small">pins 1–8</text>
+    <path d="M156 134 H175 M247 134 H266" class="net"/><text x="182" y="208" text-anchor="middle" class="small">Common cathodes → GND · A–G + DP</text>
+  </g>
+  <g transform="translate(1255 395)">
+    <rect x="0" y="0" width="365" height="220" rx="8" class="chip"/>
+    <text x="182" y="30" text-anchor="middle" class="medium" font-weight="bold">Units · U4 + U8</text>
+    <text x="20" y="66" class="small">595 Q: 15,1,2,3,4,5,6,7</text>
+    <rect x="20" y="84" width="136" height="100" rx="6" class="driver"/><text x="88" y="111" text-anchor="middle" class="small" font-weight="bold">U8 UDN2981A</text><text x="88" y="139" text-anchor="middle" class="small">8 source outputs</text><text x="88" y="162" text-anchor="middle" class="small">inputs: 10 kΩ pulldown</text>
+    <rect x="175" y="84" width="72" height="100" rx="6" class="power"/><text x="211" y="111" text-anchor="middle" class="small" font-weight="bold">8 × R</text><text x="211" y="138" text-anchor="middle" class="small">560 Ω*</text><text x="211" y="162" text-anchor="middle" class="small">DP 1.5 kΩ*</text>
+    <rect x="266" y="84" width="82" height="100" rx="6" class="header"/><text x="307" y="111" text-anchor="middle" class="small" font-weight="bold">J6</text><text x="307" y="138" text-anchor="middle" class="small">10-way</text><text x="307" y="162" text-anchor="middle" class="small">pins 1–8</text>
+    <path d="M156 134 H175 M247 134 H266" class="net"/><text x="182" y="208" text-anchor="middle" class="small">Common cathodes → GND · A–G + DP</text>
+  </g>
+  <rect x="55" y="660" width="1590" height="190" rx="8" class="box"/>
+  <text x="850" y="694" text-anchor="middle" class="medium" font-weight="bold">Per-display connector pin assignment (provisional ELS-50101AS reference)</text>
+  <text x="90" y="737" class="small">Jx.1=GND → display 1</text><text x="360" y="737" class="small">Jx.2=E → display 2</text><text x="630" y="737" class="small">Jx.3=D → display 3</text><text x="900" y="737" class="small">Jx.4=C → display 4</text><text x="1170" y="737" class="small">Jx.5=DP → display 5</text>
+  <text x="90" y="782" class="small">Jx.6=B → display 6</text><text x="360" y="782" class="small">Jx.7=A → display 7</text><text x="630" y="782" class="small">Jx.8=GND → display 8</text><text x="900" y="782" class="small">Jx.9=F → display 9</text><text x="1170" y="782" class="small">Jx.10=G → display 10</text>
+  <text x="850" y="821" text-anchor="middle" class="small">Ground is common to Mega, both supply inputs and both common-cathode pins on every display.</text>
+  <rect x="55" y="890" width="1590" height="100" rx="8" class="power"/>
+  <text x="85" y="927" class="medium" font-weight="bold">* Large-display resistor assumptions only:</text>
+  <text x="480" y="927" class="medium">A–G: 560 Ω / 1 W each · DP: 1.5 kΩ / 1 W each</text>
+  <text x="85" y="963" class="small">Adjust after physical current measurements. Use one resistor per segment. Board schematic overview is for review; the EDA netlist/BOM must be verified before fabrication.</text>
+</svg>

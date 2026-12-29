@@ -103,11 +103,13 @@ int main() {
   // Integración de efectos: la trama DMX entrega RGB y ambos selectores.
   uint8_t trama[CANALES_ST01]={};
   trama[4]=200;trama[5]=100;trama[6]=50;trama[7]=30;
+  trama[8]=111;trama[10]=222; // Azul Cara A (DMX 9) y naranja A (DMX 11).
   trama[14]=40;trama[15]=80;trama[16]=120;trama[17]=0;
   recibir(0,_BV(FE1));recibir(0);
   for(uint16_t canal=1;canal<=512;++canal)
     recibir(canal>=494 ? trama[canal-494] : 0);
   reloj=2600;loop();
+  assert(pinesAnalogicos[2]==111 && pinesAnalogicos[4]==222);
   for(unsigned i=0;i<38;++i) {
     assert(pixelesBarra[i].r==(i<30 ? 200 : 0));
     assert(pixelesBarra[i].g==(i<30 ? 100 : 0));

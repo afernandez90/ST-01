@@ -44,4 +44,4 @@ inline unsigned cuantosDesplazados=0;
 inline void shiftOut(int,int,int,uint8_t valor){desplazados[cuantosDesplazados++%1024]=valor;}
 
 inline void digitalWrite(int pin,int v){pinesDigitales[pin]=v;}
-inline void analogWrite(int pin,int v){pinesAnalogicos[pin]=v;if(pin==13)salida=v;}
+inline void analogWrite(int pin,int v){pinesAnalogicos[pin]=v;if(pin==6)salida=v;}

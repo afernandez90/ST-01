@@ -1,0 +1,9 @@
+Digit,Segment,SN74HC595 output pin,UDN2981A input pin,UDN2981A output pin,Display connector pin,Series resistor,Display common pins
+Each,A,15,1,18,7,560R provisional,1 and 8 to GND
+Each,B,1,2,17,6,560R provisional,1 and 8 to GND
+Each,C,2,3,16,4,560R provisional,1 and 8 to GND
+Each,D,3,4,15,3,560R provisional,1 and 8 to GND
+Each,E,4,5,14,2,560R provisional,1 and 8 to GND
+Each,F,5,6,13,9,560R provisional,1 and 8 to GND
+Each,G,6,7,12,10,560R provisional,1 and 8 to GND
+Each,DP,7,8,11,5,1K5 provisional,1 and 8 to GND

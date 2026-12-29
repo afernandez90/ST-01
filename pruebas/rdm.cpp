@@ -46,7 +46,7 @@ int main() {
   assert(enviar(peticion(0x20, 0x60)));
   validarRespuesta(0x20, 0x60);
   assert(equipo.salida[23] == 19);
-  assert(equipo.salida[30]==0 && equipo.salida[31]==1 && equipo.salida[32]==0 && equipo.salida[33]==0);
+  assert(equipo.salida[30]==0 && equipo.salida[31]==1 && equipo.salida[32]==2 && equipo.salida[33]==0);
   assert(RespondedorRdm::leer16(equipo.salida + 34) == 19);
   assert(RespondedorRdm::leer16(equipo.salida + 38) == 1);
   assert(enviar(peticion(0x20, 0xc0)));

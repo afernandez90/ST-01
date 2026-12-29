@@ -1,0 +1,13 @@
+Reference,Quantity,Description,Value,Footprint,Manufacturer part number,Assembly notes
+U1-U4,4,8-bit shift register,SN74HC595N,Package_DIP:DIP-16_W7.62mm,,Through-hole; socket recommended for prototype
+U5-U8,4,8-channel source driver,UDN2981A,Package_DIP:DIP-18_W7.62mm,,Through-hole; socket recommended for prototype
+R1-R28,28,Axial resistor,560R 1W,Resistor_THT:R_Axial_DIN0309_L11.5mm_D4.5mm_P15.24mm,,Seven per digit; provisional; verify actual display current
+R29-R32,4,Axial resistor,1K5 1W,Resistor_THT:R_Axial_DIN0309_L11.5mm_D4.5mm_P15.24mm,,One DP per digit; provisional; verify actual display current
+R33-R64,32,Axial resistor,10K 0.25W,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm,,One pull-down per UDN2981A input
+R65,1,Axial resistor,10K 0.25W,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm,,Shared /OE pull-up to +5V
+C1-C8,8,Ceramic capacitor,100nF 50V,Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm,,One close to each IC supply pair
+C9,1,Electrolytic capacitor,100uF 35V,Capacitor_THT:CP_Radial_D6.3mm_P2.50mm,,+5V rail entry; positive to +5V
+C10,1,Electrolytic capacitor,100uF 35V,Capacitor_THT:CP_Radial_D6.3mm_P2.50mm,,+18V rail entry; positive to +18V
+J1,1,Phoenix Contact COMBICON PCB header,6-position 5.08mm,Connector_Phoenix_MC_HighVoltage:PhoenixContact_MC_1,5_6-G-5.08_1x06_P5.08mm_Horizontal,1836228,Mating cable plug 1836118; +5V GND DATA CLOCK LATCH /OE
+J2,1,Phoenix Contact COMBICON PCB header,2-position 5.08mm,Connector_Phoenix_MC_HighVoltage:PhoenixContact_MC_1,5_2-G-5.08_1x02_P5.08mm_Horizontal,1836189,Mating power plug 1836079; +18V and GND
+J3-J6,4,Phoenix Contact COMBICON PCB header,10-position 5.08mm,Connector_Phoenix_MC_HighVoltage:PhoenixContact_MC_1,5_10-G-5.08_1x10_P5.08mm_Horizontal,1836260,One display cable each; mating plug 1836150

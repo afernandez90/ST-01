@@ -1,0 +1,9 @@
+Display sample,Segment,Verified display pin,Supply voltage (V),Resistor value (ohm),Voltage across resistor (V),Calculated segment current (mA),Voltage at UDN output (V),Calculated UDN drop (V),Resistor dissipation (W),Notes
+1,A,7,,,,,,,,
+1,B,6,,,,,,,,
+1,C,4,,,,,,,,
+1,D,3,,,,,,,,
+1,E,2,,,,,,,,
+1,F,9,,,,,,,,
+1,G,10,,,,,,,,
+1,DP,5,,,,,,,,
