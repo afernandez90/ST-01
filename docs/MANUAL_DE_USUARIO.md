@@ -2,16 +2,16 @@
 
 ## 1. Finalidad
 
-ST-01 es un dispositivo DMX512 que controla cuatro dígitos numéricos, siete pilotos luminosos y dos tiras LED RGB direccionables. Los dos pilotos blancos de Cara B comparten un MOSFET y un canal DMX. El dispositivo ocupa 18 canales consecutivos.
+ST-01 es un dispositivo DMX512 que controla cuatro dígitos numéricos, ocho pilotos luminosos mediante siete controles DMX y dos tiras LED RGB direccionables. Los dos pilotos blancos de Cara B comparten un MOSFET y un canal DMX. El dispositivo ocupa 19 canales consecutivos.
 
-Esta edición del manual corresponde a la personalidad **Control v1.1.0**.
+Esta edición del manual corresponde a la personalidad **Control v1.2.0**.
 
 ## 2. Conexión
 
 1. Conecte una salida DMX del controlador al conector **DMX IN** de ST-01.
 2. Si la línea continúa hacia otros equipos, conecte el siguiente cable al conector **DMX THRU**.
 3. Encienda ST-01 mediante su interruptor principal.
-4. Configure la dirección base DMX del equipo. La dirección debe dejar libres 18 canales consecutivos.
+4. Configure la dirección base DMX del equipo. La dirección debe dejar libres 19 canales consecutivos.
 
 Al arrancar, las luces y los dígitos realizan dos destellos de autocomprobación. Sin señal válida durante un segundo, las salidas se apagan.
 
@@ -19,7 +19,7 @@ El último aparato de una cadena DMX debe terminarse con un terminador DMX de 12
 
 ## 3. Dirección DMX
 
-Si la dirección base es **B**, ST-01 utiliza los canales desde **B** hasta **B + 17**. Por ejemplo, con dirección base 1 utiliza los canales 1–18; con dirección base 101 utiliza los canales 101–118.
+Si la dirección base es **B**, ST-01 utiliza los canales desde **B** hasta **B + 18**. Por ejemplo, con dirección base 1 utiliza los canales 1–19; con dirección base 101 utiliza los canales 101–119.
 
 ## 4. Canales DMX
 
@@ -28,9 +28,10 @@ Si la dirección base es **B**, ST-01 utiliza los canales desde **B** hasta **B 
 | 1–4 | Millares, centenas, decenas y unidades |
 | 5–7 | Barra LED: rojo, verde y azul |
 | 8 | Modo de la Barra LED |
-| 9–14 | Pilotos: azul, verde, naranja A, rojo, naranja B y los dos blancos juntos |
+| 9–14 | Pilotos: azul (Cara A), verde (Cara A), naranja A (Cara A), rojo (Cara B), naranja B y los dos blancos juntos |
 | 15–17 | Tira LED: rojo, verde y azul |
 | 18 | Modo de la Tira LED |
+| 19 | Piloto rojo de Cara A |
 
 Los controles RGB aceptan valores de 0 a 255. El valor 0 apaga ese componente y 255 aplica la intensidad máxima.
 
@@ -69,14 +70,14 @@ qlcplus/SaltoTemporal.qxw
 
 Importe `ST-01.qxf` en la biblioteca de fixtures de su instalación de QLC+, reinicie QLC+ y abra `SaltoTemporal.qxw`.
 
-La instancia debe utilizar **Salto Temporal / ST-01 / v1.1.0**, no **Generic / 18 Channel**. La definición asigna los canales 1–4 (dígitos), 8 (modo Barra) y 18 (modo Tira) al grupo **Effect/LTP**, fuera del maestro de intensidad. Solo RGB y pilotos pertenecen a Intensity. Mantenga el Grand Master configurado para canales de intensidad; si se elige explícitamente actuar sobre todos los canales, también escalará dígitos y modos. Si aparece el problema tras actualizar, reinstale la definición y vuelva a abrir el workspace.
+La instancia debe utilizar **Salto Temporal / ST-01 / v1.2.0**, no **Generic / 19 Channel**. La definición asigna los canales 1–4 (dígitos), 8 (modo Barra) y 18 (modo Tira) al grupo **Effect/LTP**, fuera del maestro de intensidad. Solo RGB y pilotos pertenecen a Intensity. Mantenga el Grand Master configurado para canales de intensidad; si se elige explícitamente actuar sobre todos los canales, también escalará dígitos y modos. Si aparece el problema tras actualizar, reinstale la definición y vuelva a abrir el workspace.
 
 El proyecto sitúa ST-01 en el Universo 1, dirección 1. Configure la salida de ese universo para la interfaz o red DMX que utilice. El firmware recibe DMX512 sin depender de la marca o modelo del emisor. Cambie la dirección de la instancia desde el gestor de equipos si el diseño DMX requiere otra dirección.
 
 La Consola Virtual tiene dos páginas:
 
-- **Cara A:** controles de los cuatro dígitos, Barra LED y cuatro pilotos.
-- **Cara B:** tres pilotos, Tira LED y maestro de consola (sin canal DMX propio).
+- **Cara A:** controles de los cuatro dígitos, Barra LED y cuatro pilotos (azul, verde, naranja A y rojo).
+- **Cara B:** cuatro pilotos controlados por DMX (rojo, naranja B y dos blancos que comparten canal), el piloto azul de estado DMX, la Tira LED y el maestro de consola (sin canal DMX propio).
 
 Active la salida DMX del universo y utilice la Consola Virtual para enviar los valores.
 
@@ -91,6 +92,6 @@ Active la salida DMX del universo y utilice la Consola Virtual para enviar los v
 
 ## 8. Límites de esta versión
 
-Utilice firmware, fixture y workspace de la misma versión v1.1.0. Consulte [cableado](CABLEADO.md) y [visualizadores](VISUALIZADORES.md) antes de montar o sustituir componentes.
+Utilice firmware, fixture y workspace de la misma versión v1.2.0. Consulte [cableado](CABLEADO.md) y [visualizadores](VISUALIZADORES.md) antes de montar o sustituir componentes.
 
 Las letras son aproximaciones de siete segmentos: varias mayúsculas se representan con formas minúsculas y algunos caracteres comparten glifo. Los valores 35–86 no encienden el punto decimal. Consulte el [mapa de letras y segmentos](LETRAS_VISUALIZADORES.md).

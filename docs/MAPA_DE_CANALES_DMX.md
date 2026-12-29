@@ -1,7 +1,7 @@
 # Mapa de canales DMX de ST-01
 
-**Personalidad:** `Control v1.1.0`
-**Ocupación:** 18 canales DMX
+**Personalidad:** `Control v1.2.0`
+**Ocupación:** 19 canales DMX
 **Direccionamiento:** empieza en uno en este documento y en el firmware.
 
 El modo `.qxf` de QLC+ utiliza atributos `Number` que empiezan en cero. El firmware recibe canales DMX convencionales, por lo que debe utilizar los desplazamientos que empiezan en uno de esta tabla.
@@ -16,16 +16,17 @@ El modo `.qxf` de QLC+ utiliza atributos `Number` que empiezan en cero. El firmw
 | 6 | Barra LED G | 0–255 |
 | 7 | Barra LED B | 0–255 |
 | 8 | Modo Barra LED | 0–255: [efectos](EFECTOS_LED.md) |
-| 9 | LED Azul | 0–255 |
-| 10 | LED Verde | 0–255 |
-| 11 | LED Naranja (A) | 0–255 |
-| 12 | LED Rojo | 0–255 |
-| 13 | LED Naranja (B) | 0–255 |
+| 9 | LED Azul (Cara A) | 0–255 |
+| 10 | LED Verde (Cara A) | 0–255 |
+| 11 | LED Naranja (A, Cara A) | 0–255 |
+| 12 | LED Rojo (Cara B) | 0–255 |
+| 13 | LED Naranja (B, LNB) | 0–255 |
 | 14 | Pilotos blancos Cara B (ambos juntos) | 0–255 |
 | 15 | Tira LED R | 0–255 |
 | 16 | Tira LED G | 0–255 |
 | 17 | Tira LED B | 0–255 |
 | 18 | Modo Tira LED | 0–255: [efectos](EFECTOS_LED.md) |
+| 19 | LED Rojo (Cara A) | 0–255 |
 
 ## Codificación de los visualizadores
 
@@ -43,6 +44,6 @@ El modo `.qxf` de QLC+ utiliza atributos `Number` que empiezan en cero. El firmw
 | 87 | Solo punto decimal |
 | 88–255 | Sin asignar; apaga el visualizador |
 
-Para una dirección DMX base `direccionBase`, lea el primer canal en `direccionBase` y el último en `direccionBase + 17`.
+Para una dirección DMX base `direccionBase`, lea el primer canal en `direccionBase` y el último en `direccionBase + 18`.
 
 Las letras son aproximaciones de siete segmentos: varias mayúsculas se representan con formas minúsculas y algunos caracteres comparten glifo. Los valores 35–86 no encienden el punto decimal. Consulte el [mapa de letras y segmentos](LETRAS_VISUALIZADORES.md).

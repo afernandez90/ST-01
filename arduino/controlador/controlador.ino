@@ -190,8 +190,6 @@ bool procesarBotones(unsigned long ahora) {
 }
 
 void setup() {
-  pinMode(LED_BUILTIN, OUTPUT);
-  digitalWrite(LED_BUILTIN, LOW);
   iniciarSalidasHardware();
   Serial.begin(115200);
   Serial.println(F("[INICIO] ST-01. Diagnostico USB a 115200 baudios."));

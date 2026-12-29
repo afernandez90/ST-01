@@ -1,4 +1,4 @@
-# Visualizadores de siete segmentos — ST-01 v1.1.0
+# Visualizadores de siete segmentos — ST-01 v1.2.0
 
 Cada dígito es estático, de cátodo común, con siete segmentos A–G y punto decimal. La unidad de cuatro dígitos utiliza **cuatro SN74HC595N y cuatro UDN2981A**, uno de cada por dígito. No hay multiplexación. No conectar los LED directamente al Mega ni usar drivers de sumidero como sustitutos del UDN.
 

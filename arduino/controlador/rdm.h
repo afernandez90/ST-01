@@ -131,7 +131,7 @@ class RespondedorRdm {
             memcpy(salida + 24, etiqueta, longitud);
           }
           break;
-        case 0x00e0:  // DMX_PERSONALITY: una única personalidad de 18 canales.
+        case 0x00e0:  // DMX_PERSONALITY: una única personalidad de 19 canales.
           if (datos != (escritura ? 1 : 0)) { error = 1; break; }
           if (escritura) { if (p[24] != 1) error = 6; }
           else { salida[24] = salida[25] = 1; longitud = 2; }

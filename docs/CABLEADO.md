@@ -1,20 +1,20 @@
-# Conexiones ST-01 v1.1.0
+# Conexiones ST-01 v1.2.0
 
 Arduino Mega2560. Montar sin alimentación y compartir masa entre controlador, interfaces y fuentes de las cargas. Las cargas se alimentan desde sus fuentes externas; no alimentar tiras ni segmentos desde GPIO.
 
 | Pin Mega | Conexión |
 |---:|---|
-| 2 | MOSFET del piloto azul |
-| 3 | MOSFET del piloto verde |
+| 2 | MOSFET del piloto azul de Cara A |
+| 3 | MOSFET del piloto verde de Cara A |
 | 4 | MOSFET del piloto naranja A |
-| 5 | MOSFET del piloto rojo |
-| 6 | MOSFET del piloto naranja B |
+| 5 | MOSFET del piloto rojo de Cara B |
+| 6 | MOSFET del piloto naranja B (LNB) |
 | 7 | Único MOSFET para ambos pilotos blancos de Cara B; conectar ambos TRIG/PWM en paralelo a D7 |
-| 8 | Sin uso para pilotos; no conectar módulo MOSFET aquí |
-| 9 | Módulo del piloto de estado, si utiliza carga externa |
+| 8 | MOSFET del piloto rojo de Cara A |
+| 9 | Piloto azul de estado DMX de Cara B, si utiliza carga externa |
 | 10 | DIN Barra WS2812B, 38 píxeles, orden GRB |
 | 11 | DIN Tira WS2811, orden RGB; firmware configurado para 300 grupos direccionables |
-| 13 | LED integrado, copia del piloto naranja B |
+| 13 | LED integrado de placa; no lo usa el firmware ni requiere cableado |
 | 18 / TX1 | Entrada TTL de transmisión del adaptador RS-485 |
 | 19 / RX1 | Salida TTL de recepción del adaptador RS-485 |
 | 20 / SDA | SDA del LCD PCF8574 |
@@ -34,7 +34,7 @@ Mantener separadas las ramas positivas. Si el Mega está alimentado por USB o ba
 
 ## Pilotos
 
-Para cada módulo MOSFET: entrada de alimentación a su fuente, salida de carga al piloto según las marcas de polaridad, TRIG/PWM al pin Mega de la tabla y GND lógico a masa común. Añadir 10 kΩ de cada entrada de disparo a masa. Los dos pilotos blancos de Cara B se conectan como cargas en paralelo al mismo MOSFET de D7: ambos TRIG/PWM a D7 y ambas lámparas a los terminales de carga conmutada del módulo respetando sus marcas. Confirmar que la corriente conjunta queda dentro de la capacidad del MOSFET y la fuente. D8 queda sin uso. No deducir posiciones físicas de bornes de otro modelo de módulo. Pilotos completos nominales de 12 V; no sustituir por LED desnudos sin limitación de corriente.
+Para cada módulo MOSFET: entrada de alimentación a su fuente, salida de carga al piloto según las marcas de polaridad, TRIG/PWM al pin Mega de la tabla y GND lógico a masa común. Añadir 10 kΩ de cada entrada de disparo a masa. Los dos pilotos blancos de Cara B se conectan como cargas en paralelo al mismo MOSFET de D7: ambos TRIG/PWM a D7 y ambas lámparas a los terminales de carga conmutada del módulo respetando sus marcas. Confirmar que la corriente conjunta queda dentro de la capacidad del MOSFET y la fuente. El piloto rojo de Cara A tiene su propio MOSFET en D8. No deducir posiciones físicas de bornes de otro modelo de módulo. Pilotos completos nominales de 12 V; no sustituir por LED desnudos sin limitación de corriente.
 
 ## Tiras
 

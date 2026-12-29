@@ -3,8 +3,8 @@
 Modelo estático para visualizar la disposición de los componentes en QLC+ 5. No es un plano eléctrico ni una representación de dimensiones definitivas.
 
 - Envolvente: cubo de 1.200 × 1.200 × 1.200 mm, elevado 80 mm sobre cuatro patas.
-- Cara A: frontal; cuatro dígitos de siete segmentos con muestra **1985**, Barra LED RGB y cuatro pilotos (azul, verde, naranja, rojo).
-- Cara B: lateral derecho, perpendicular a Cara A y compartiendo una sola arista; piloto naranja B (LNB), dos pilotos blancos que comparten control, Tira LED COB y piloto azul de estado.
+- Cara A: frontal; cuatro dígitos de siete segmentos con muestra **1985**, Barra LED RGB y cuatro pilotos (azul, verde, naranja A y rojo).
+- Cara B: lateral derecho, perpendicular a Cara A y compartiendo una sola arista; piloto rojo, piloto naranja B (LNB), dos pilotos blancos que comparten control/MOSFET, Tira LED COB y piloto azul de estado DMX.
 - Los colores, el recorrido rectangular de la Tira y todas las medidas son aproximaciones visuales.
 - Los números y luces del modelo son estáticos: **no siguen los canales DMX**. La personalidad y los controles del dispositivo no cambian.
 

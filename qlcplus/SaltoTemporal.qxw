@@ -12,19 +12,19 @@
    <NetworkServer Type="Native" AutoStart="False" Name="" Password=""/>
    <Universe Name="Universo 1" ID="0">
     <Output Plugin="DMX USB" Name="DMX USB PRO - DMX Output 1 - (S/N: 2350811)" UID="" Line="0">
-     <PluginParameters UniverseChannels="18"/>
+     <PluginParameters UniverseChannels="19"/>
     </Output>
    </Universe>
   </InputOutputMap>
   <Fixture>
    <Manufacturer>Salto Temporal</Manufacturer>
    <Model>ST-01</Model>
-   <Mode>v1.1.0</Mode>
+   <Mode>v1.2.0</Mode>
    <ID>0</ID>
    <Name>ST-01</Name>
    <Universe>0</Universe>
    <Address>0</Address>
-   <Channels>18</Channels>
+   <Channels>19</Channels>
   </Fixture>
   <Monitor DisplayMode="0" ShowLabels="0">
    <Font>Arial,12,-1,5,400,0,0,0,0,0,0,0,0,0,0,1</Font>
@@ -142,7 +142,7 @@
      <Channel Fixture="0">14</Channel>
     </Level>
    </Slider>
-   <Slider Caption="LED" ID="1" WidgetStyle="Knob" InvertedAppearance="false">
+   <Slider Caption="Azul A" ID="1" WidgetStyle="Knob" InvertedAppearance="false">
     <WindowState Visible="True" X="20" Y="575" Width="120" Height="145"/>
     <Appearance>
      <ForegroundColor>4284653802</ForegroundColor>
@@ -163,7 +163,7 @@
     <SliderMode ValueDisplayStyle="Percentage">GrandMaster</SliderMode>
     <Level LowLimit="0" HighLimit="255" Value="255"/>
    </Slider>
-   <Slider Caption="LED" ID="83" WidgetStyle="Knob" InvertedAppearance="false">
+   <Slider Caption="Naranja B" ID="83" WidgetStyle="Knob" InvertedAppearance="false">
     <WindowState Visible="True" X="655" Y="130" Width="160" Height="175"/>
     <Appearance>
      <ForegroundColor>4294943560</ForegroundColor>
@@ -199,8 +199,8 @@
      <Channel Fixture="0">3</Channel>
     </Level>
    </Slider>
-   <Slider Caption="LED" ID="82" WidgetStyle="Knob" InvertedAppearance="false">
-    <WindowState Visible="True" X="425" Y="575" Width="120" Height="145"/>
+   <Slider Caption="Rojo B" ID="82" WidgetStyle="Knob" InvertedAppearance="false">
+    <WindowState Visible="True" X="1015" Y="130" Width="160" Height="175"/>
     <Appearance>
      <ForegroundColor>4293735227</ForegroundColor>
      <BackgroundColor>4278190080</BackgroundColor>
@@ -209,6 +209,18 @@
     <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
     <Level LowLimit="0" HighLimit="255" Value="255">
      <Channel Fixture="0">11</Channel>
+    </Level>
+   </Slider>
+   <Slider Caption="Rojo A" ID="91" WidgetStyle="Knob" InvertedAppearance="false">
+    <WindowState Visible="True" X="425" Y="575" Width="120" Height="145"/>
+    <Appearance>
+     <ForegroundColor>4284653802</ForegroundColor>
+     <BackgroundColor>4278190080</BackgroundColor>
+     <Font>Ubuntu,24,-1,5,400,0,0,0,0,0,0,0,0,0,0,1</Font>
+    </Appearance>
+    <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
+    <Level LowLimit="0" HighLimit="255" Value="255">
+     <Channel Fixture="0">18</Channel>
     </Level>
    </Slider>
    <Slider Caption="Decenas" ID="5" WidgetStyle="Slider" InvertedAppearance="false">
@@ -235,7 +247,7 @@
      <Channel Fixture="0">5</Channel>
     </Level>
    </Slider>
-   <Slider Caption="LED" ID="80" WidgetStyle="Knob" InvertedAppearance="false">
+   <Slider Caption="Verde A" ID="80" WidgetStyle="Knob" InvertedAppearance="false">
     <WindowState Visible="True" X="155" Y="575" Width="120" Height="145"/>
     <Appearance>
      <ForegroundColor>4283949961</ForegroundColor>
@@ -258,7 +270,7 @@
      <Channel Fixture="0">7</Channel>
     </Level>
    </Slider>
-   <Slider Caption="LED" ID="81" WidgetStyle="Knob" InvertedAppearance="false">
+   <Slider Caption="Naranja A" ID="81" WidgetStyle="Knob" InvertedAppearance="false">
     <WindowState Visible="True" X="290" Y="575" Width="120" Height="145"/>
     <Appearance>
      <ForegroundColor>4294943560</ForegroundColor>

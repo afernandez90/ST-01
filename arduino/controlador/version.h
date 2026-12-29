@@ -1,7 +1,7 @@
 #pragma once
 // Versión compartida por los textos y el identificador numérico RDM.
 #define ST01_VERSION_MAYOR 1
-#define ST01_VERSION_MENOR 1
+#define ST01_VERSION_MENOR 2
 #define ST01_VERSION_PARCHE 0
 #define ST01_CADENA_INTERNA(x) #x
 #define ST01_CADENA(x) ST01_CADENA_INTERNA(x)

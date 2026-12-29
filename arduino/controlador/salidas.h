@@ -2,7 +2,7 @@
 #include <stdint.h>
 #include <string.h>
 
-constexpr uint8_t CANALES_ST01 = 18;
+constexpr uint8_t CANALES_ST01 = 19;
 constexpr uint16_t DIRECCION_MAXIMA = 513 - CANALES_ST01;
 // Fotograma lógico de todas las salidas, incluido el piloto de estado independiente.
 struct EstadoSalidas {

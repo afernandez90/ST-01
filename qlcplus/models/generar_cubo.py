@@ -81,17 +81,17 @@ for k,dig in enumerate('1985'):
 caja('perfil_barra','metal',0,.53,.019,.93,.11,.035,'A')
 for i in range(24):caja('barra_pixel_'+str(i),['cian','azul','magenta'][i//8],(i-11.5)*.036,.53,.041,.03,.06,.008,'A')
 texto('A','BARRA LED',0,.425,.007)
-# Cuatro pilotos de Cara A: azul, verde, naranja y rojo.
+# Cuatro pilotos de Cara A: azul, verde, naranja A y rojo.
 for i,color in enumerate(['azul','verde','ambar','rojo']):
  u=(i-1.5)*.235
  disco('aro_piloto_A_'+str(i),'metal','A',u,.29,.02,.063,.012)
  disco('piloto_A_'+str(i),color,'A',u,.29,.034,.049,.012)
-# Tres pilotos de Cara B: naranja y dos blancos que comparten un control/MOSFET.
-for i,color in enumerate(['ambar','blanco','blanco']):
- u=(i-1)*.30
+# Cuatro pilotos DMX de Cara B: rojo, naranja y dos blancos con un MOSFET común.
+for i,color in enumerate(['ambar','rojo','blanco','blanco']):
+ u=(i-1.5)*.24
  disco('aro_piloto_B_'+str(i),'metal','B',u,.96,.02,.068,.012)
  disco('piloto_B_'+str(i),color,'B',u,.96,.034,.053,.012)
-texto('B','LNB',-.30,.84,.008)
+texto('B','LNB',-.36,.84,.008)
 # Tira COB en un recorrido rectangular, representada con emisores contiguos.
 for i in range(24):
  u=(i-11.5)*.035

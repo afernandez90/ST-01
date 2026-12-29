@@ -1,6 +1,6 @@
-# Letras de los visualizadores — Control v1.1.0
+# Letras de los visualizadores — Control v1.2.0
 
-Cada uno de los cuatro canales de dígito puede seleccionar letras. La personalidad Control v1.1.0 ocupa 18 canales.
+Cada uno de los cuatro canales de dígito puede seleccionar letras. La personalidad Control v1.2.0 ocupa 19 canales.
 
 - **35–60:** A–Z, en orden alfabético.
 - **61–86:** a–z, en orden alfabético.

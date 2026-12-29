@@ -8,11 +8,12 @@
 
 // Los dos pilotos blancos de Cara B comparten el MOSFET y la salida D7.
 constexpr uint8_t PINES_PILOTOS[] = {2,3,4,5,6,7};
+constexpr uint8_t PIN_PILOTO_ROJO_A = 8;
 constexpr uint8_t PIN_ESTADO = 9;
 constexpr uint8_t PIN_BARRA = 10, PIN_TIRA = 11;
 constexpr uint8_t PIN_DIGITOS_DATOS = 51, PIN_DIGITOS_RELOJ = 52;
 constexpr uint8_t PIN_DIGITOS_LATCH = 49, PIN_DIGITOS_HABILITAR = 48;
-// Configuración v1.1.0: Barra 38 píxeles; Tira 300 grupos direccionables.
+// Configuración v1.2.0: Barra 38 píxeles; Tira 300 grupos direccionables.
 constexpr uint16_t PIXELES_BARRA = 38, PIXELES_TIRA = 300;
 constexpr uint8_t BRILLO_RGB_MAXIMO = 64;
 static_assert(PIXELES_BARRA == Efectos::PASOS_BARRA, "Actualizar mapa DMX de progreso al cambiar la barra");
@@ -20,6 +21,7 @@ CRGB pixelesBarra[PIXELES_BARRA], pixelesTira[PIXELES_TIRA];
 
 void iniciarSalidasHardware() {
   for (uint8_t pin : PINES_PILOTOS) { digitalWrite(pin,LOW); pinMode(pin,OUTPUT); }
+  digitalWrite(PIN_PILOTO_ROJO_A,LOW); pinMode(PIN_PILOTO_ROJO_A,OUTPUT);
   digitalWrite(PIN_ESTADO,LOW); pinMode(PIN_ESTADO,OUTPUT);
   // /OE en HIGH mantiene deshabilitados los SN74HC595N durante el inicio.
   digitalWrite(PIN_DIGITOS_HABILITAR,HIGH); pinMode(PIN_DIGITOS_HABILITAR,OUTPUT);
@@ -36,8 +38,8 @@ void iniciarSalidasHardware() {
 }
 void aplicarSalidasHardware(const EstadoSalidas &estado) {
   for (uint8_t i=0;i<sizeof(PINES_PILOTOS);++i) analogWrite(PINES_PILOTOS[i],estado.canales[8+i]);
+  analogWrite(PIN_PILOTO_ROJO_A,estado.canales[18]);
   digitalWrite(PIN_ESTADO,estado.pilotoEstado ? HIGH : LOW);
-  analogWrite(LED_BUILTIN,estado.canales[12]);
   static uint8_t anteriores[4] = {255,255,255,255};
   bool distintos=false;
   for(uint8_t i=0;i<4;++i) if(anteriores[i]!=estado.canales[i]) distintos=true;
@@ -60,7 +62,7 @@ void aplicarSalidasHardware(const EstadoSalidas &estado) {
     for(uint8_t tira=0;tira<2;++tira) {
       CRGB *pixeles=tira ? pixelesTira : pixelesBarra;
       const uint16_t cantidad=tira ? PIXELES_TIRA : PIXELES_BARRA;
-      const uint8_t rgb=tira ? 15 : 4;
+      const uint8_t rgb=tira ? 14 : 4;
       const Efectos::Modo modo=Efectos::decodificar(modos[tira],!tira);
       for(uint16_t i=0;i<cantidad;++i) {
         const uint8_t brillo=Efectos::intensidad(modo,i,cantidad,tiempos[tira]);
