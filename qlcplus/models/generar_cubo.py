@@ -86,7 +86,7 @@ for i,color in enumerate(['azul','verde','ambar','rojo']):
  u=(i-1.5)*.235
  disco('aro_piloto_A_'+str(i),'metal','A',u,.29,.02,.063,.012)
  disco('piloto_A_'+str(i),color,'A',u,.29,.034,.049,.012)
-# Tres pilotos de Cara B: naranja, blanco izquierdo y blanco derecho.
+# Tres pilotos de Cara B: naranja y dos blancos que comparten un control/MOSFET.
 for i,color in enumerate(['ambar','blanco','blanco']):
  u=(i-1)*.30
  disco('aro_piloto_B_'+str(i),'metal','B',u,.96,.02,.068,.012)

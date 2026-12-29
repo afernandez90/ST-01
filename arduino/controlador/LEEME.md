@@ -1,6 +1,6 @@
-# Firmware ST-01 v1.0.0
+# Firmware ST-01 v1.1.0
 
-Aplicación Arduino Mega2560, personalidad Control v1.0.0 de 19 canales. [Manual](../../docs/MANUAL_DE_USUARIO.md), [canales](../../docs/MAPA_DE_CANALES_DMX.md), [cableado](../../docs/CABLEADO.md) y [visualizadores](../../docs/VISUALIZADORES.md).
+Aplicación Arduino Mega2560, personalidad Control v1.1.0 de 18 canales. [Manual](../../docs/MANUAL_DE_USUARIO.md), [canales](../../docs/MAPA_DE_CANALES_DMX.md), [cableado](../../docs/CABLEADO.md) y [visualizadores](../../docs/VISUALIZADORES.md).
 
 ## Compilación y carga
 

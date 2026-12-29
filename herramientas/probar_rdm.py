@@ -52,7 +52,7 @@ def probar(t, completo=False, mega=None):
     assert descubrir(t, t.destino) == t.destino
     informe['descubrimiento_silencio'] = True
     info = get(0x60)
-    assert len(info) == 19 and int.from_bytes(info[10:12], 'big') == 19
+    assert len(info) == 19 and int.from_bytes(info[10:12], 'big') == 18
     direccion = get(0xf0)
     etiqueta = get(0x82)
     identificar = get(0x1000)
@@ -112,7 +112,7 @@ def probar(t, completo=False, mega=None):
                 assert get(0xf0) == temporal
                 assert get(0x82) == b'ST-01 prueba RDM'
                 informe['persistencia_tras_reinicio_usb'] = True
-            for invalida in (0, 495):
+            for invalida in (0, 496):
                 try:
                     set_(0xf0, invalida.to_bytes(2, 'big'))
                 except ValueError as error:

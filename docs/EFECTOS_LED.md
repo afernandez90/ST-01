@@ -1,6 +1,6 @@
-# Efectos LED — Control v1.0.0
+# Efectos LED — Control v1.1.0
 
-Los desplazamientos 8 (Barra) y 19 (Tira) eligen el efecto y su velocidad. Los canales RGB conservan el color y la intensidad máxima: ningún efecto añade blanco ni cambia el tono. RGB = 0 apaga cualquier efecto. La ocupación sigue siendo de 19 canales; dirección base 1–494.
+Los desplazamientos 8 (Barra) y 18 (Tira) eligen el efecto y su velocidad. Los canales RGB conservan el color y la intensidad máxima: ningún efecto añade blanco ni cambia el tono. RGB = 0 apaga cualquier efecto. La ocupación es de 18 canales; dirección base 1–495.
 
 | Efecto | Barra | Tira |
 |---|---:|---:|
@@ -53,4 +53,4 @@ Chispas produce puntos breves con caída de brillo; llama interpola intensidades
 
 ## Uso con la consola
 
-Utilizar el fixture v1.0.0. Los canales RGB responden al maestro de intensidad; los selectores de modo no deben escalarse. Identificación fuerza blanco intermitente y la pérdida de DMX apaga las salidas. Los porcentajes de los efectos multiplican el RGB recibido.
+Utilizar el fixture v1.1.0. Los canales RGB responden al maestro de intensidad; los selectores de modo no deben escalarse. Identificación fuerza blanco intermitente y la pérdida de DMX apaga las salidas. Los porcentajes de los efectos multiplican el RGB recibido.

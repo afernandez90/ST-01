@@ -73,7 +73,7 @@ int main(){
   if(marca==Ftc::SOLICITUD && memoria.leer(0)!=0xff)memoria.validar();
   uint16_t tiempo=0;rdm.gestorFtc=manejarFtc;rdm.etiquetaVersion="ST01 cargador 1.0";
   const uint16_t direccion=eeprom_read_word((uint16_t*)2);
-  if(direccion>=1 && direccion<=494)rdm.direccion=direccion;
+  if(direccion>=1 && direccion<=495)rdm.direccion=direccion;
   uint8_t entrada[257];uint16_t indice=0;bool esperaInicio=false,recibiendo=false;
   for(;;){
     if(TIFR0&_BV(OCF0A)){TIFR0=_BV(OCF0A);if(tiempo<1500)++tiempo;}

@@ -6,12 +6,13 @@
 #define FASTLED_ALLOW_INTERRUPTS 1
 #include <FastLED.h>
 
-constexpr uint8_t PINES_PILOTOS[] = {2,3,4,5,6,7,8};
+// Los dos pilotos blancos de Cara B comparten el MOSFET y la salida D7.
+constexpr uint8_t PINES_PILOTOS[] = {2,3,4,5,6,7};
 constexpr uint8_t PIN_ESTADO = 9;
 constexpr uint8_t PIN_BARRA = 10, PIN_TIRA = 11;
 constexpr uint8_t PIN_DIGITOS_DATOS = 51, PIN_DIGITOS_RELOJ = 52;
 constexpr uint8_t PIN_DIGITOS_LATCH = 49, PIN_DIGITOS_HABILITAR = 48;
-// Configuración v1.0.0: Barra 38 píxeles; Tira 300 grupos direccionables.
+// Configuración v1.1.0: Barra 38 píxeles; Tira 300 grupos direccionables.
 constexpr uint16_t PIXELES_BARRA = 38, PIXELES_TIRA = 300;
 constexpr uint8_t BRILLO_RGB_MAXIMO = 64;
 static_assert(PIXELES_BARRA == Efectos::PASOS_BARRA, "Actualizar mapa DMX de progreso al cambiar la barra");
@@ -34,7 +35,7 @@ void iniciarSalidasHardware() {
   FastLED.setBrightness(BRILLO_RGB_MAXIMO);
 }
 void aplicarSalidasHardware(const EstadoSalidas &estado) {
-  for (uint8_t i=0;i<7;++i) analogWrite(PINES_PILOTOS[i],estado.canales[8+i]);
+  for (uint8_t i=0;i<sizeof(PINES_PILOTOS);++i) analogWrite(PINES_PILOTOS[i],estado.canales[8+i]);
   digitalWrite(PIN_ESTADO,estado.pilotoEstado ? HIGH : LOW);
   analogWrite(LED_BUILTIN,estado.canales[12]);
   static uint8_t anteriores[4] = {255,255,255,255};
@@ -54,7 +55,7 @@ void aplicarSalidasHardware(const EstadoSalidas &estado) {
     ultimoEnvio=millis();
     static Efectos::Reloj relojBarra, relojTira;
     const uint32_t ahora=millis();
-    const uint8_t modos[]={estado.canales[7],estado.canales[18]};
+    const uint8_t modos[]={estado.canales[7],estado.canales[17]};
     const uint32_t tiempos[]={relojBarra.tiempo(modos[0],ahora),relojTira.tiempo(modos[1],ahora)};
     for(uint8_t tira=0;tira<2;++tira) {
       CRGB *pixeles=tira ? pixelesTira : pixelesBarra;

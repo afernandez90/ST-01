@@ -2,7 +2,8 @@
 #include <stdint.h>
 #include <string.h>
 
-constexpr uint8_t CANALES_ST01 = 19;
+constexpr uint8_t CANALES_ST01 = 18;
+constexpr uint16_t DIRECCION_MAXIMA = 513 - CANALES_ST01;
 // Fotograma lógico de todas las salidas, incluido el piloto de estado independiente.
 struct EstadoSalidas {
   uint8_t canales[CANALES_ST01];
@@ -18,7 +19,7 @@ inline EstadoSalidas calcularSalidas(const uint8_t *dmx, bool activo,
       // 18 representa el 8 con punto: todos los segmentos encendidos.
       for (uint8_t i = 0; i < 4; ++i) estado.canales[i] = 18;
       for (uint8_t i = 4; i < CANALES_ST01; ++i) estado.canales[i] = 255;
-      estado.canales[7] = estado.canales[18] = 0;  // RGB fijo en ambas tiras.
+      estado.canales[7] = estado.canales[17] = 0;  // RGB fijo en ambas tiras.
     }
     estado.pilotoEstado = encendido;
   } else if (activo) {

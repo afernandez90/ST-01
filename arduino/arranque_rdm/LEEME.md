@@ -1,6 +1,6 @@
 # Mantenimiento del cargador ST-01
 
-Cargador de 8 KiB para ATmega2560 a 16 MHz, con actualización FTC por RDM y recuperación USB STK500v2. La aplicación v1.0.0 utiliza el mismo cargador; no requiere reinstalarlo al cambiar versión de aplicación.
+Cargador de 8 KiB para ATmega2560 a 16 MHz, con actualización FTC por RDM y recuperación USB STK500v2. La aplicación v1.1.0 utiliza el mismo cargador; no requiere reinstalarlo al cambiar versión de aplicación.
 
 ## Compilación
 

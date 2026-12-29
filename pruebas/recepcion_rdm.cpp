@@ -59,12 +59,12 @@ int main() {
   dmx(13,123); reloj=1010; loop(); assert(salida==123);
   rdmRecibir(0x60); assert(esperaMicros==200); terminarRespuesta();
   assert(salida==123);  // Consultar RDM no interrumpe la salida DMX.
-  rdmRecibir(0xf0,{1,238},true); // Dirección 494, último inicio permitido.
-  assert(direccionDmx==494 && rdm.direccion==494); terminarRespuesta();
-  reloj=1020;loop();assert(direccionPendiente==494 && salida==0);
-  Configuracion config; EEPROM.get(0,config);assert(config.direccion==494);
+  rdmRecibir(0xf0,{1,239},true); // Dirección 495, último inicio permitido.
+  assert(direccionDmx==495 && rdm.direccion==495); terminarRespuesta();
+  reloj=1020;loop();assert(direccionPendiente==495 && salida==0);
+  Configuracion config; EEPROM.get(0,config);assert(config.direccion==495);
   dmx(506,177); reloj=1300;loop(); assert(salida==177);
-  assert(pantalla.lineas[0]=="ST-01 DMX: 494  ");
+  assert(pantalla.lineas[0]=="ST-01 DMX: 495  ");
   assert(pantalla.lineas[1]=="DMX OK  LNB:177 ");
   rdmRecibir(0x1000,{1},true);terminarRespuesta();reloj=1550;loop();assert(salida==0);
   for(auto pin:PINES_PILOTOS)assert(pinesAnalogicos[pin]==0);
@@ -103,10 +103,10 @@ int main() {
   // Integración de efectos: la trama DMX entrega RGB y ambos selectores.
   uint8_t trama[CANALES_ST01]={};
   trama[4]=200;trama[5]=100;trama[6]=50;trama[7]=30;
-  trama[15]=40;trama[16]=80;trama[17]=120;trama[18]=0;
+  trama[14]=40;trama[15]=80;trama[16]=120;trama[17]=0;
   recibir(0,_BV(FE1));recibir(0);
   for(uint16_t canal=1;canal<=512;++canal)
-    recibir(canal>=494 ? trama[canal-494] : 0);
+    recibir(canal>=495 ? trama[canal-495] : 0);
   reloj=2600;loop();
   for(unsigned i=0;i<38;++i) {
     assert(pixelesBarra[i].r==(i<30 ? 200 : 0));
@@ -138,10 +138,10 @@ int main() {
   const uint8_t patrones[]={0x77,0x39,0x5f,0x58};
   for(unsigned i=0;i<4;++i)assert(desplazados[(cuantosDesplazados-1-i)%1024]==patrones[i]);
   // Estrobo restaurado a 10 Hz: capturar luz/oscuridad con refresco de 50 ms.
-  uint8_t flash[CANALES_ST01]={};flash[4]=flash[15]=200;
+  uint8_t flash[CANALES_ST01]={};flash[4]=flash[14]=200;
   for(unsigned modo=0;modo<256;++modo) {
     if(Efectos::decodificar(modo,true).efecto==5)flash[7]=modo;
-    if(Efectos::decodificar(modo,false).efecto==5)flash[18]=modo;
+    if(Efectos::decodificar(modo,false).efecto==5)flash[17]=modo;
   }
   const unsigned enviosAntes=FastLED.envios;
   for(unsigned paso=0;paso<20;++paso) {
@@ -159,7 +159,7 @@ int main() {
       prueba[digito]=segmento==7 ? 87 : 21+segmento;
       recibir(0,_BV(FE1));recibir(0);
       for(uint16_t canal=1;canal<=512;++canal)
-        recibir(canal>=494 ? prueba[canal-494] : 0);
+        recibir(canal>=495 ? prueba[canal-495] : 0);
       ++reloj;loop();
       for(unsigned registro=0;registro<4;++registro)
         assert(desplazados[(cuantosDesplazados-1-registro)%1024]==

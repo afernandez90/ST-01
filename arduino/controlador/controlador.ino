@@ -11,11 +11,10 @@
 #include "actualizacion_rdm.h"
 
 // Entrada DMX por RX1 (pin 19). No utilizar Serial1 con esta interrupción.
-constexpr uint16_t NUMERO_CANALES = 19;
+constexpr uint16_t NUMERO_CANALES = CANALES_ST01;
 // Desplazamiento DMX convencional (empieza en uno): piloto ámbar de Cara B.
 constexpr uint16_t CH_LAMP_ORANGE_B = 13;
 static_assert(CH_LAMP_ORANGE_B <= NUMERO_CANALES, "Canal fuera de la personalidad DMX");
-constexpr uint16_t DIRECCION_MAXIMA = 513 - NUMERO_CANALES;
 volatile uint16_t direccionDmx = 1;
 uint16_t direccionPendiente = 1;
 constexpr uint16_t MARCA_CONFIGURACION = 0x5301;

@@ -1,7 +1,7 @@
 # Mapa de canales DMX de ST-01
 
-**Personalidad:** `Control v1.0.0`
-**Ocupación:** 19 canales DMX
+**Personalidad:** `Control v1.1.0`
+**Ocupación:** 18 canales DMX
 **Direccionamiento:** empieza en uno en este documento y en el firmware.
 
 El modo `.qxf` de QLC+ utiliza atributos `Number` que empiezan en cero. El firmware recibe canales DMX convencionales, por lo que debe utilizar los desplazamientos que empiezan en uno de esta tabla.
@@ -21,12 +21,11 @@ El modo `.qxf` de QLC+ utiliza atributos `Number` que empiezan en cero. El firmw
 | 11 | LED Naranja (A) | 0–255 |
 | 12 | LED Rojo | 0–255 |
 | 13 | LED Naranja (B) | 0–255 |
-| 14 | LED Blanco Izquierdo | 0–255 |
-| 15 | LED Blanco Derecho | 0–255 |
-| 16 | Tira LED R | 0–255 |
-| 17 | Tira LED G | 0–255 |
-| 18 | Tira LED B | 0–255 |
-| 19 | Modo Tira LED | 0–255: [efectos](EFECTOS_LED.md) |
+| 14 | Pilotos blancos Cara B (ambos juntos) | 0–255 |
+| 15 | Tira LED R | 0–255 |
+| 16 | Tira LED G | 0–255 |
+| 17 | Tira LED B | 0–255 |
+| 18 | Modo Tira LED | 0–255: [efectos](EFECTOS_LED.md) |
 
 ## Codificación de los visualizadores
 
@@ -44,6 +43,6 @@ El modo `.qxf` de QLC+ utiliza atributos `Number` que empiezan en cero. El firmw
 | 87 | Solo punto decimal |
 | 88–255 | Sin asignar; apaga el visualizador |
 
-Para una dirección DMX base `direccionBase`, lea el primer canal en `direccionBase` y el último en `direccionBase + 18`.
+Para una dirección DMX base `direccionBase`, lea el primer canal en `direccionBase` y el último en `direccionBase + 17`.
 
 Las letras son aproximaciones de siete segmentos: varias mayúsculas se representan con formas minúsculas y algunos caracteres comparten glifo. Los valores 35–86 no encienden el punto decimal. Consulte el [mapa de letras y segmentos](LETRAS_VISUALIZADORES.md).

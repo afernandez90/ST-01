@@ -47,10 +47,10 @@ int main() {
   validarRespuesta(0x20, 0x60);
   assert(equipo.salida[23] == 19);
   assert(equipo.salida[30]==0 && equipo.salida[31]==1 && equipo.salida[32]==0 && equipo.salida[33]==0);
-  assert(RespondedorRdm::leer16(equipo.salida + 34) == 19);
+  assert(RespondedorRdm::leer16(equipo.salida + 34) == 18);
   assert(RespondedorRdm::leer16(equipo.salida + 38) == 1);
   assert(enviar(peticion(0x20, 0xc0)));
-  assert(equipo.salida[23]==9 && !memcmp(equipo.salida+24,"1.0.0 RDM",9));
+  assert(equipo.salida[23]==9 && !memcmp(equipo.salida+24,"1.1.0 RDM",9));
   for (auto pid : {0x50, 0x80, 0x81, 0x82, 0xc0, 0xe0, 0xf0, 0x1000}) {
     assert(enviar(peticion(0x20, pid)));
     validarRespuesta(0x20, pid);
@@ -58,7 +58,7 @@ int main() {
   assert(enviar(peticion(0x20, 0xe1, {1})));
   validarRespuesta(0x20, 0xe1);
   assert(equipo.salida[23] == 17 && equipo.salida[24] == 1);
-  for (int direccion : {1, 494, 200}) {
+  for (int direccion : {1, 495, 200}) {
     assert(enviar(peticion(0x30, 0xf0, {uint8_t(direccion >> 8), uint8_t(direccion)})));
     validarRespuesta(0x30, 0xf0);
     assert(equipo.direccion == direccion && equipo.guardar);
@@ -66,7 +66,7 @@ int main() {
     assert(RespondedorRdm::leer16(equipo.salida + 24) == direccion);
   }
   nack(0x30, 0xf0, {0, 0}, 6);
-  nack(0x30, 0xf0, {1, 239}, 6);  // 495 no deja espacio para 19 canales.
+  nack(0x30, 0xf0, {1, 240}, 6);  // 496 no deja espacio para 18 canales.
   nack(0x30, 0xf0, {1}, 1);
   nack(0x20, 0x60, {0}, 1);
   nack(0x30, 0x60, {}, 5);

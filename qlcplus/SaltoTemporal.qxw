@@ -12,19 +12,19 @@
    <NetworkServer Type="Native" AutoStart="False" Name="" Password=""/>
    <Universe Name="Universo 1" ID="0">
     <Output Plugin="DMX USB" Name="DMX USB PRO - DMX Output 1 - (S/N: 2350811)" UID="" Line="0">
-     <PluginParameters UniverseChannels="19"/>
+     <PluginParameters UniverseChannels="18"/>
     </Output>
    </Universe>
   </InputOutputMap>
   <Fixture>
    <Manufacturer>Salto Temporal</Manufacturer>
    <Model>ST-01</Model>
-   <Mode>v1.0.0</Mode>
+   <Mode>v1.1.0</Mode>
    <ID>0</ID>
    <Name>ST-01</Name>
    <Universe>0</Universe>
    <Address>0</Address>
-   <Channels>19</Channels>
+   <Channels>18</Channels>
   </Fixture>
   <Monitor DisplayMode="0" ShowLabels="0">
    <Font>Arial,12,-1,5,400,0,0,0,0,0,0,0,0,0,0,1</Font>
@@ -57,7 +57,7 @@
     </Appearance>
     <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
     <Level LowLimit="0" HighLimit="255" Value="108">
-     <Channel Fixture="0">17</Channel>
+     <Channel Fixture="0">16</Channel>
     </Level>
    </Slider>
    <Slider Caption="G" ID="88" WidgetStyle="Slider" InvertedAppearance="false">
@@ -69,10 +69,10 @@
     </Appearance>
     <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
     <Level LowLimit="0" HighLimit="255" Value="127">
-     <Channel Fixture="0">16</Channel>
+     <Channel Fixture="0">15</Channel>
     </Level>
    </Slider>
-   <Slider Caption="LED" ID="2" WidgetStyle="Knob" InvertedAppearance="false">
+   <Slider Caption="Blancos" ID="2" WidgetStyle="Knob" InvertedAppearance="false">
     <WindowState Visible="True" X="835" Y="130" Width="160" Height="175"/>
     <Appearance>
      <BackgroundColor>4278190080</BackgroundColor>
@@ -81,17 +81,6 @@
     <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
     <Level LowLimit="0" HighLimit="255" Value="74">
      <Channel Fixture="0">13</Channel>
-    </Level>
-   </Slider>
-   <Slider Caption="LED" ID="3" WidgetStyle="Knob" InvertedAppearance="false">
-    <WindowState Visible="True" X="1015" Y="130" Width="160" Height="175"/>
-    <Appearance>
-     <BackgroundColor>4278190080</BackgroundColor>
-     <Font>Ubuntu,24,-1,5,400,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
-    <Level LowLimit="0" HighLimit="255" Value="63">
-     <Channel Fixture="0">14</Channel>
     </Level>
    </Slider>
    <Slider Caption="Centenas" ID="4" WidgetStyle="Slider" InvertedAppearance="false">
@@ -114,7 +103,7 @@
     </Appearance>
     <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
     <Level LowLimit="0" HighLimit="255" Value="56">
-     <Channel Fixture="0">18</Channel>
+     <Channel Fixture="0">17</Channel>
     </Level>
    </Slider>
    <Slider Caption="Millares" ID="76" WidgetStyle="Slider" InvertedAppearance="false">
@@ -150,7 +139,7 @@
     </Appearance>
     <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
     <Level LowLimit="0" HighLimit="255" Value="58">
-     <Channel Fixture="0">15</Channel>
+     <Channel Fixture="0">14</Channel>
     </Level>
    </Slider>
    <Slider Caption="LED" ID="1" WidgetStyle="Knob" InvertedAppearance="false">

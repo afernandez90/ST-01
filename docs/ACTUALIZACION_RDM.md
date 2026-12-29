@@ -1,4 +1,4 @@
-# Actualización de firmware — ST-01 v1.0.0
+# Actualización de firmware — ST-01 v1.1.0
 
 La vía habitual de actualización es **RDM/FTC 1.00**, con PIDs 0x1200–0x1203. El protocolo del Mega es independiente de la marca del emisor. La interfaz y el programa del ordenador deben transportar RDM y ejecutar la versión publicada de FTC; disponer de RDM básico no implica disponer de actualización FTC.
 

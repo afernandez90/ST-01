@@ -1,6 +1,7 @@
 #pragma once
 #include <stdint.h>
 #include <string.h>
+#include "salidas.h"
 #include "version.h"
 #include "identidad.h"
 
@@ -104,7 +105,7 @@ class RespondedorRdm {
           salida[31] = ST01_VERSION_MAYOR;
           salida[32] = ST01_VERSION_MENOR;
           salida[33] = ST01_VERSION_PARCHE;
-          escribir16(salida + 34, 19);
+          escribir16(salida + 34, CANALES_ST01);
           salida[36] = salida[37] = 1;
           escribir16(salida + 38, direccion);
           longitud = 19;
@@ -130,7 +131,7 @@ class RespondedorRdm {
             memcpy(salida + 24, etiqueta, longitud);
           }
           break;
-        case 0x00e0:  // DMX_PERSONALITY: una única personalidad de 19 canales.
+        case 0x00e0:  // DMX_PERSONALITY: una única personalidad de 18 canales.
           if (datos != (escritura ? 1 : 0)) { error = 1; break; }
           if (escritura) { if (p[24] != 1) error = 6; }
           else { salida[24] = salida[25] = 1; longitud = 2; }
@@ -140,7 +141,7 @@ class RespondedorRdm {
           if (datos != 1) { error = 1; break; }
           if (p[24] != 1) { error = 6; break; }
           salida[24] = 1;
-          escribir16(salida + 25, 19);
+          escribir16(salida + 25, CANALES_ST01);
           memcpy(salida + 27, ST01_PERSONALIDAD, sizeof(ST01_PERSONALIDAD)-1);
           longitud = 3 + sizeof(ST01_PERSONALIDAD)-1;
           break;
@@ -148,7 +149,7 @@ class RespondedorRdm {
           if (datos != (escritura ? 2 : 0)) { error = 1; break; }
           if (escritura) {
             const uint16_t nueva = leer16(p + 24);
-            if (nueva < 1 || nueva > 494) { error = 6; break; }
+            if (nueva < 1 || nueva > DIRECCION_MAXIMA) { error = 6; break; }
             cambioDireccion = cambioDireccion || direccion != nueva;
             direccion = nueva;
             guardar = true;

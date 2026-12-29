@@ -1,10 +1,10 @@
-# Controlador DMX ST-01 — v1.0.0
+# Controlador DMX ST-01 — v1.1.0
 
 ST-01 es un controlador DMX512 personalizado basado en Arduino Mega 2560, con gestión remota mediante RDM. Recibe las señales independientemente de la marca o modelo del emisor DMX.
 
-## Personalidad DMX: Control v1.0.0
+## Personalidad DMX: Control v1.1.0
 
-ST-01 ocupa 19 canales consecutivos. La tabla usa desplazamientos que empiezan en uno; los índices internos del fixture de QLC+ empiezan en cero.
+ST-01 ocupa 18 canales consecutivos. La tabla usa desplazamientos que empiezan en uno; los índices internos del fixture de QLC+ empiezan en cero.
 
 | Desplazamiento | Función |
 |---:|---|
@@ -19,12 +19,11 @@ ST-01 ocupa 19 canales consecutivos. La tabla usa desplazamientos que empiezan e
 | 11 | Piloto naranja A |
 | 12 | Piloto rojo |
 | 13 | Piloto naranja B |
-| 14 | Piloto blanco izquierdo |
-| 15 | Piloto blanco derecho |
-| 16–18 | Tira LED: rojo, verde y azul |
-| 19 | Modo de Tira LED |
+| 14 | Ambos pilotos blancos de Cara B (un MOSFET) |
+| 15–17 | Tira LED: rojo, verde y azul |
+| 18 | Modo de Tira LED |
 
-Si la dirección base es **B**, los canales utilizados van de **B** a **B + 18**. La dirección base válida es 1–494. El dispositivo no tiene un canal maestro; el regulador del controlador debe actuar sobre las intensidades RGB y de pilotos, sin escalar los selectores de dígitos ni de modo.
+Si la dirección base es **B**, los canales utilizados van de **B** a **B + 17**. La dirección base válida es 1–495. El dispositivo no tiene un canal maestro; el regulador del controlador debe actuar sobre las intensidades RGB y de pilotos, sin escalar los selectores de dígitos ni de modo.
 
 ## Documentación de usuario
 
